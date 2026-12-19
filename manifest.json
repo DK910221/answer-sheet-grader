@@ -2,17 +2,17 @@
   "schema": 1,
   "product": "答题卡自动批改系统",
   "version": "V1.1",
-  "releaseDate": "2026-12-18",
+  "releaseDate": "2026-12-19",
   "minVersion": "1.0.0",
   "package": {
     "url": "https://github.com/dk910221/answer-sheet-grader/releases/download/v1.1/package.zip",
     "filename": "package.zip",
-    "sha256": "2c01ecacbb66e0e0b0f245f4a35e267426697e307fe30856d850cb734370ca3e",
-    "size": 2554
+    "sha256": "1be160322e4e57ad6b3d8824ffd24dcb7245b1a6a52d0e321fe043707a171740",
+    "size": 160214000
   },
   "changelog": {
     "version": "V1.1",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "title": "",
     "items": [
       "弹窗改为可拖动独立窗口：标题栏拖动移动，支持最小化 / 最大化还原 / 关闭；点击窗口外部不再自动关闭（人工复核看图弹窗除外）。",
