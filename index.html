@@ -23,21 +23,28 @@
 <div class="wrap">
   <div class="card">
     <h1>答题卡自动批改系统</h1>
-    <div class="ver">最新版本 V1.1</div>
-    <div class="meta">发布日期：2026-12-19</div>
+    <div class="ver">最新版本 V1.2</div>
+    <div class="meta">发布日期：2026-12-22</div>
     <h2>本次更新内容</h2>
     <ul>
-        <li>弹窗改为可拖动独立窗口：标题栏拖动移动，支持最小化 / 最大化还原 / 关闭；点击窗口外部不再自动关闭（人工复核看图弹窗除外）。</li>
-        <li>新增统一「设置」界面：页面缩放、主题配色、背景颜色、字体、字号，保存后生效并记忆。</li>
-        <li>新增「阅卷空间」管理：可创建 / 切换 / 重命名 / 删除多个空间，各空间独立保存答案与批改结果。</li>
-        <li>上传识别弹窗内嵌可拖动标定框，并提供「人工调整后重新识别」。</li>
-        <li>PDF 分页改为本地解析，自动旋正横置页；「答题卡2」6 页均可分页、展示与识别。</li>
-        <li>移除侧栏底部旧提示文字。</li>
+        <li>彻底修复无控制台双击打不开：PyInstaller `--windowed` 下 `sys.stderr` 为 None，HTTP `Handler.log_message()` 裸调 `sys.stderr.write()` 导致 `send_response()` 抛异常、连接被立即断开（客户端报 RemoteDisconnected / Empty reply，探活 45s 全失败）；现 `log_message()` 安全降级，并在 launcher 早期把 None 的 stdout/stderr 挂到 devnull，杜绝同类隐患。</li>
+        <li>修复冷启动「打不开/白屏」：新增轻量 `/api/ping`（毫秒级、零重活）专供启动探活，替代每次都同步跑 OCR 后端探测+授权验签的 `/api/health`；启动等待从最长 45 秒超时降到约 0.01 秒，窗口秒开。</li>
+        <li>修复重复双击后反复弹「本地服务就绪超时」的问题：健康判定只认服务可响应（不再把 OCR 就绪作为硬门槛），超时改为写日志并继续打开主界面；致命弹窗前主动释放单实例锁，避免弹窗卡住进程后挡住后续所有启动。</li>
+        <li>启动探活失败时写诊断日志（含具体 URL 与异常），便于定位偶发的端口/服务竞争问题。</li>
+        <li>优化启动反馈：点击图标后立即弹出原生 Win32 加载进度窗口，分阶段显示「检查更新 → 分配端口 → 启动本地服务 → 等待就绪 → 打开主界面」进度，进入主界面前自动关闭；加载窗口零第三方依赖且异常静默降级。</li>
+        <li>新增二次打开检测：软件已在运行时再次点击图标，立即弹出「软件已打开」提示窗；点「取消」（默认）切换到已打开窗口，点「确定」才启动新实例，且新实例自动使用独立端口（不复用已有服务），避免误触重复启动与端口冲突。</li>
+        <li>第 1 步解耦主界面对本地 HTTP 服务的强依赖：`launcher.py` 把 index.html + styles.css + app.js 内联后经 WebView2 `NavigateToString` 直接注入（纯内存、零外部静态资源请求），本地服务改由后台线程并行启动；新增 `Bridge` js_api 下发实际服务地址与状态，前端以 `callApi()` 统一适配并展示非阻塞「识别引擎加载中/已就绪」徽章。即使服务尚未就绪或端口被占，主界面也照常秒开可操作。</li>
+        <li>修复内联注入（about:blank 源）下 WebView2 禁止 `localStorage` 导致的「保存失败」弹窗与草稿不落盘：前端新增同签名同步 Storage shim，启动时从 Python 注入的快照恢复，写入经 js_api 交给 `WebStorage` 防抖原子写入 `updates/web_storage.json`；浏览器单文件版仍用原生 localStorage。</li>
+        <li>第 2 步：主界面与本地 HTTP 服务彻底解耦。`server.py` 新增 `dispatch()`（内存伪连接复用同一套 `Handler` 路由，零 socket/TCP），`Bridge.call()` 经 pywebview js_api 进程内直调；前端 `callApi()` 优先走桥接、检测不到时自动回退 `fetch`。桌面版默认不监听任何端口（零端口、零 TIME_WAIT、零端口冲突、多实例天然隔离）；需要兼容浏览器单文件版或外部 API 客户端时可加 `--http`（`--no-window` 自动启用）。</li>
+        <li>新增授权分层：未授权用户每个阅卷任务最多批改 10 份且导出成绩表需授权；导入发布方签发的授权文件后解锁全部功能（不限份数、可导出）。</li>
+        <li>授权升级为「一机一码 + 离线签发」：授权文件绑定本机机器码并经 RSA 签名，转发授权文件或转发已授权软件到别的电脑均失效；软件端只有公钥、无法自行伪造。设置→授权 显示本机机器码并提供授权文件导入。</li>
+        <li>新增图形界面「授权码签发工具」（发布方专用，双击 exe）：粘贴机器码→生成→复制→校验，带错误提示，不懂编程也能用。</li>
+        <li>教师端支持双版本：本地测试版（免授权、全功能）与上传发布版（必须导入授权文件）；打包时用 `--edition` 区分，两版目录隔离。</li>
     </ul>
-    <a class="btn" href="https://github.com/dk910221/answer-sheet-grader/releases/download/v1.1/package.zip">下载完整安装包</a>
+    <a class="btn" href="https://github.com/DK910221/answer-sheet-grader/releases/download/v1.2/package.zip">下载完整安装包</a>
     <h2>在软件内自动更新</h2>
     <p>打开软件 → 设置 → 更新 → 在「公网更新清单地址」填入：</p>
-    <p><code>https://dk910221.github.io/answer-sheet-grader/manifest.json</code></p>
+    <p><code>https://DK910221.github.io/answer-sheet-grader/manifest.json</code></p>
     <p>点「测试地址」确认可用，再点「检查更新 → 下载 → 安装 → 重启」即可。</p>
     <div class="foot">本页面由 publish_github_pages.py 生成，随清单一起发布。</div>
   </div>
