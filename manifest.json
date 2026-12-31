@@ -1,28 +1,27 @@
 {
   "schema": 1,
   "product": "阅卷手账",
-  "version": "V1.4.1",
-  "releaseDate": "2026-12-30",
+  "version": "V1.4.2",
+  "releaseDate": "2026-12-31",
   "minVersion": "1.0.0",
   "package": {
-    "url": "https://github.com/DK910221/answer-sheet-grader/releases/download/v1.4.1/package.zip",
+    "url": "https://github.com/DK910221/answer-sheet-grader/releases/download/v1.4.2/package.zip",
     "filename": "package.zip",
-    "sha256": "71006813d85f6f3b5d82ac7d35278f24418f03bd4c493adb2e5fa6deb17dd847",
-    "size": 161326595
+    "sha256": "a2acb749cfa13b3d65a7921be85a71ec3037efb7fb70a580a42907d077986c83",
+    "size": 163013586
   },
   "changelog": {
-    "version": "V1.4.1",
-    "date": "2026-12-30",
+    "version": "V1.4.2",
+    "date": "2026-12-31",
     "title": "",
     "items": [
-      "新增右键菜单：在学生名册、评分规则、答题卡、答案识别批次、复核队列、成绩行、考试档案、规则模板、阅卷空间以及标定 / 审阅识别框上点右键即可快速操作（编辑、复制、查看详情、批量处理、删除等）；不可用项会变灰并说明原因，输入框保留系统右键菜单。",
-      "标定与答案审阅画布支持按住 Ctrl 多选识别框，可整组移动、微调或批量删除，普通点击仍保持单选。",
-      "识别进度更清楚：进度窗口默认正常弹出，显示当前进度与预计剩余时间，可最小化或关闭且不影响识别；导入文件、解析 PDF 与测试识别也会显示进度。",
-      "批改更快：在保证识别准确率的前提下优化本地识别，缩短批改等待时间。",
-      "界面与操作改进：底部「下一步」推进条可右键隐藏、在页面空白处右键恢复；「清空复核记忆」增加二次确认并需输入「清空」。",
-      "导入导出更便利：可上传更大的答题卡文件（超过 25MB 自动拆分 / 压缩扫描件）；导出前可选择保存文件夹（默认桌面），同名文件自动加序号不覆盖。",
-      "升级 / 更新更稳妥：更新时完整保留本机已保存的业务记录、草稿、个人设置、考试档案、尚未同步的复核内容与自建文件；数据未完整转移前绝不会切换版本，升级失败或中断后自动保留 / 恢复原版本，升级后可继续读取、展示和编辑；旧版本数据原样兼容保留。"
+      "修复识别答案卡时进度长时间停在 95% 不动、预计剩余时间一直显示「计算中…」的问题；识别进行中再次点击「识别」会提示稍候，不再重复发起。",
+      "修复审阅 / 标定识别界面出现大量重复识别框的问题；查看整卷识别图与保存后的识别记录也已同步去重，不再叠出多层框。",
+      "「上传答案卡自动识别」选择多页 PDF 时改为逐页分别识别、每页单独生成一份识别记录，不再只保留第一页；页数过多或无法拆分时会明确提示。",
+      "识别较慢的单份图片 / 答案卡不再长时间停在同一百分比或误报「即将完成」，改为持续显示本份已用时。",
+      "考试档案保存增加校验：档案编号缺失或非法时会给出错误提示，不再静默新建或覆盖已有档案。",
+      "提示与显示修正：部分错误提示更易懂（如上传非 PDF 文件时提示「请上传 PDF 文件」）、共享校准状态面板的地址显示更干净。"
     ]
   },
-  "signature": "ff-6F950Z-oLwvT3oljOrPpbsfNdgzg_HL1Jkcik8A4yR_PJyrrYtGUKk9LymYD45-vNxpEMUgTeDk80I9qTlxz9woNXgmMcBilUVP4JSlLY4Nxjt-bxEBOD6tLoOPbPc9AmuO8ppzjwMH1N3CBwXbJ6ACFdpx_LseEm9oYpMa3u4e0Q3Vei2aCJRKABlVISOlhWWaWr4KscoNGDsH7gAmAy5VMgxjChR84OAafzh0-7OegBAYVtAijNsUIpzFSVvfDZbz_QpZr4cIlOYaOw0WfdiXGgJ4-7eY2ON8dZYi-nNRWXku5m9l1uN5Ba0t39o7Dj_WbLmQHPINH0X3eYcw"
+  "signature": "rPT3oyYWqP6AaTktFiqOkmxxzuNrqzauU6D-mUwlty6TkU3TnQx1KIMG-TYYZeEaKliEKO-rWzWKC6Gups1XoRPTO6s6uMyA9qmE5foeN3pyGepOuPtPxtNyzH0odeh9dvxTFZV8OI83mZy3OYc6BzjjJO8ozd2KfJwGsy1CCvM1Ehk1mTPNEludUbkpcOqbav0obM6d15LhHWjROgWQbBon-bS4XGf7tUS1KF-yhaFG7T41-OmKXcaRTDWcp5cy9VqAznt5C_KBuh8DEbM143rqNf6dH5stwKpKl2NAzPLtwEI9xA2UjPe79J_nowV9vXWlJNfswv60dOxe5D3Yxw"
 }
